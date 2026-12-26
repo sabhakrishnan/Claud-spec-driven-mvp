@@ -1,1 +1,26 @@
+---
+description: Step 1. Write requirements.md for a feature from the approved intake, using EARS.
+argument-hint: [feature-name]
+disable-model-invocation: true
+---
+Run Step 1 (requirements) for feature `$ARGUMENTS`.
 
+Gate: open `specs/$ARGUMENTS/intake.md`. If it is missing or its `Status` is not `Approved`, stop and tell the developer to finish Step 0. If any row of its readiness checklist is `unanswered`, stop and send the developer back to `/spec-intake $ARGUMENTS`.
+
+Assume the developer is not an expert. While writing, if you find a gap that the intake does not answer (for example "what happens when a user has no data?" or "who may delete a record?"), ask 2 or 3 questions in plain language with a suggested default, instead of guessing silently. Record the answer, or mark the default **[Assumed]**.
+
+1. Copy `templates/requirements.md` to `specs/$ARGUMENTS/requirements.md` and fill every heading from the intake only. If a heading does not apply, write `Not applicable` and one line why.
+2. IDs: use the feature prefix in capitals, for example `AUTH-REQ-1`, `AUTH-NFR-1`. Never reuse or renumber an ID.
+3. Write each functional requirement in EARS: `WHEN <trigger> THE SYSTEM SHALL <response>`. Add `IF ... THEN` for errors. Every REQ has an acceptance criterion that can be tested.
+4. For every user-facing REQ, state the error, empty and loading behavior.
+5. Cover security: authentication, roles and permissions, input validation, secrets handling, data classification.
+6. Do not invent business facts (users, budget, data classification, approvers, deadlines, performance targets). Write `[to be provided]`.
+7. Mark every guess **[Assumed]** in the text and add it to Assumptions and to Open Items.
+8. Default stack (Constraints): Python 3.12 + FastAPI, Node.js 20 + React/Vite/TypeScript, PostgreSQL. Change it only if the intake says so.
+9. Set `Status: Draft`.
+10. Before finishing, check: every REQ has an acceptance criterion, every [Assumed] is in Open Items.
+11. Fill Stage and Expert reviewer in Document Information from the intake.
+12. Finish with: the open items the developer must answer, and "Answer them, set Status to Approved, then run /spec-design $ARGUMENTS. 
+Optional: /spec-validate $ARGUMENTS requirements for an independent check first".
+
+Do not write design or code in this step
