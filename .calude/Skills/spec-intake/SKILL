@@ -1,1 +1,68 @@
+---
+description: Step 0. Interview the developer in short rounds, read their input files, and write intake.md for a feature.
+argument-hint: [feature-name]
+disable-model-invocation: true
+---
+Run Step 0 (intake) for feature `$ARGUMENTS`. If no feature name was given, ask for one in kebab-case.
+
+Assume the developer is building an MVP and may not know every area of app development. Use plain language, explain a term in one short sentence the first time you use it, and recommend a default with a reason for every question.
+
+## 1. Read what exists
+Read the developer's prompt (this conversation) and every file in `inputs/$ARGUMENTS/`. If `specs/$ARGUMENTS/intake.md` already exists, continue from it instead of starting over.
+
+## 2. Fill the readiness checklist by interview
+Start from what the prompt and files already answer. Ask only about the rest.
+
+| # | Topic | Plain question | Suggested default for an MVP |
+|---|---|---|---|
+| 1 | Purpose | What problem does this app solve, and for whom? | none, must be answered |
+| 2 | Users and roles | Who uses it? Do different people have different rights (for example admin and normal user)? | one normal user and one admin |
+| 3 | Main actions | What are the 3 to 5 most important things a user does? | none, must be answered |
+| 4 | Data | What information does the app store or show, and where does it come from? | none, must be answered |
+| 5 | Login | How should users sign in? | email and password for the MVP, company single sign-on later |
+| 6 | Sensitive data | Does it hold personal, confidential or company-restricted data? | Internal, no personal data |
+| 7 | Integrations | Must it connect to other systems or APIs? | none |
+| 8 | Size | How many users now, and how many in a year? | 15 users now, 150 in a year |
+| 9 | Screens | Which screens are needed, and on what devices (laptop, phone)? | derive from main actions, laptop browser |
+| 10 | Where it runs | A demo on a laptop, a shared internal server, or the cloud? | internal cloud, one small instance |
+| 11 | Out of scope | What should it not do in this first version? | none |
+| 12 | Success | How will you know the MVP works? | the main actions complete without errors |
+| 13 | Stage and reviewer | MVP only, or will it grow to production? Who is the expert who will review it before it scales? | MVP, reviewer to be provided |
+
+Interview rules:
+- Ask 2 or 3 questions per round, in the order above. Use the AskUserQuestion tool if it is available, otherwise ask in chat.
+- For each question give the suggested default and say "answer 'default' to accept it".
+- Record each answer in the checklist with a status: `answered` (the developer said it), `assumed` (a default was accepted or you inferred it, mark it **[Assumed]**), `skipped` (the developer chose to leave it), `unanswered` (not asked yet).
+- Never invent an answer to questions 1, 3 and 4. Keep asking until they are `answered`.
+- If an answer looks risky or incomplete (for example no login for an app with company data), say why in one sentence and propose a safer option.
+- Stop interviewing when no row is `unanswered`.
+
+## 3. Write `specs/$ARGUMENTS/intake.md`
+Sections, in this order, with `Status: Draft` at the top:
+1. Feature summary (from the answers).
+2. Readiness checklist: `# | Topic | Answer | Status`.
+3. Inputs table: `Source | Type | What it provides | Goes into | How it is integrated | Status`. Status is `ready`, `conflict` or `blocked`.
+4. Open questions (only real blockers).
+
+Mapping for the "Goes into" column:
+
+| Input type | Goes into | How |
+|---|---|---|
+| Prompt text | requirements: business context, user stories | One story per action, one REQ per story |
+| OpenAPI / Swagger | design section 6 (API) | Use as-is. One REQ per operation |
+| Database schema, ERD, SQL, models | design section 7 (Data model) | Use as-is. Migrations become tasks |
+| Sample data (CSV, JSON) | requirements: data requirements. Tests | Derive types and validation. Copy to `backend/tests/fixtures/` as a task |
+| UI mockups, screenshots, Figma export | design section 5 (Frontend). UI requirements | One REQ per screen. Record components and states |
+| Existing code or repo | design section 3 (Components). Constraints | List what is reused and replaced. Do not modify it without a task |
+| Policies, standards | Constraints, non-functional requirements | Quote the rule ID. Mandatory |
+| Third-party API docs | Integration requirements. design section 8 | One REQ per call used. Record auth, limits, errors |
+| Anything else | Open questions | Ask what it is for |
+
+- An input file wins over the prompt and the interview answers. Set its status to `conflict` and write both sides in Open questions.
+- If a file is unreadable or unclear, set status `blocked` and ask. Never guess its content.
+
+## 4. Finish
+Show the checklist table. Say which rows are `assumed` and what the risk is if the default is wrong. End with: "Correct anything that is wrong, set Status to Approved in intake.md (or say approved), then run /spec-requirements $ARGUMENTS".
+
+Do not write requirements in this step.
 
