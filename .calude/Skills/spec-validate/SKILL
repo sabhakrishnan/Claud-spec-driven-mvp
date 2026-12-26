@@ -1,1 +1,52 @@
+---
+description: Validate requirements, design or code for an MVP and list what needs expert review before scaling. Writes validation.md.
+argument-hint: [feature-name] [requirements|design|code]
+disable-model-invocation: true
+---
+Run validation for the arguments `$ARGUMENTS`. The first word is the feature. The second word is what to validate: `requirements`, `design` or `code`. If it is missing, choose the latest document that exists (code if any task is ticked, otherwise design, otherwise requirements) and say which.
+
+You are an independent reviewer, not the author. Do not edit the document or the code in this step. Report findings in plain language, each with the exact place and a suggested fix. Report `not checked` when you could not verify something. Never write "looks fine" without evidence.
+
+## Checks
+
+**requirements**
+- Every REQ is testable and has an acceptance criterion.
+- Error, empty and loading behavior exist for user-facing REQs.
+- Authentication, roles and input validation are covered.
+- No two REQs contradict each other. No `[to be provided]` hides a decision that blocks design.
+- Every `[Assumed]` item is in Open Items and the risk is stated.
+
+**design**
+- Every REQ and NFR is in section 12 (run `python scripts/check_traceability.py <feature>`).
+- Every endpoint states who may call it. No endpoint is open by accident.
+- Input validation at the API boundary. One error shape. Pagination on every list.
+- Secrets come from environment variables, never from code or the frontend.
+- Data model has keys, constraints, indexes for the queries in the API, and a migration plan.
+- The design says what fails first at the size given in the requirements.
+- Section 14 (scale-up and expert review) is filled.
+
+**code**
+- Run the tests, linters and type checks from the design (section 11). Show the real output.
+- Run a dependency vulnerability check if a tool is installed (`pip-audit`, `npm audit`). Otherwise mark `not checked`.
+- Search for secrets, passwords and keys in code and config. Report each hit.
+- Every endpoint enforces the roles in the design. Input is validated. Errors do not leak internals.
+- Every ticked task's done-check still passes.
+
+## Output
+Write `specs/<feature>/validation.md`:
+1. Header with date, what was validated, and the version of the document.
+2. Findings table: `Area | Check | Result (pass, fail, not checked) | Evidence | Suggested fix`.
+3. MVP verdict, one of: `ready for the next step`, `fix first` (list the fails), `blocked`.
+4. **Before scaling: needs expert review.** Copy this list and mark each item `open`:
+   - Security review and penetration test (authentication, authorization, data protection)
+   - Load and performance test at the target number of users
+   - Architecture review (data model, state, failure and recovery)
+   - Data privacy and compliance review for the data classification
+   - Cost estimate and budget
+   - Monitoring, alerts and an on-call runbook
+   - Accessibility review (if the app is user-facing at scale)
+   - Backup, restore and disaster recovery test
+5. One line: "This is an AI validation for an MVP. It is not a security audit or an architecture sign-off."
+
+Finish with the verdict, the top three problems, and what to do next.
 
