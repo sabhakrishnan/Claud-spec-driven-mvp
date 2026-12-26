@@ -1,1 +1,17 @@
 
+---
+description: Check that every requirement is covered by the design and the tasks, and report leftovers.
+argument-hint: [feature-name]
+disable-model-invocation: true
+---
+
+Run `python scripts/check_traceability.py $ARGUMENTS` and show the output.
+
+Then explain each problem in one line and what to do about it. The script reports:
+- Requirement IDs missing from design.md or tasks.md
+- IDs used in design.md or tasks.md that requirements.md does not define
+- Unticked tasks and tasks without a done-check
+- [Assumed] items and `[to be provided]` placeholders still in the documents
+- Documents that are not `Approved`
+
+Do not edit any file in this step.
