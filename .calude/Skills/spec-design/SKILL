@@ -1,1 +1,25 @@
 
+---
+description: Step 2. Write design.md for a feature from the approved requirements.
+argument-hint: [feature-name]
+disable-model-invocation: true
+---
+Run Step 2 (design) for feature `$ARGUMENTS`.
+
+Gate: open `specs/$ARGUMENTS/requirements.md`. If it is missing or its `Status` is not `Approved`, stop and tell the developer to finish Step 1. If it still has open items marked `open`, list them and ask whether to continue with assumptions.
+
+1. Copy `templates/design.md` to `specs/$ARGUMENTS/design.md` and fill every heading from the approved requirements and the intake. Do not add features that no requirement asks for.
+2. Stack defaults: Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, pytest. Node.js 20, React, Vite, TypeScript, Vitest. PostgreSQL. Lint: ruff, mypy, eslint, tsc.
+3. If the intake has an OpenAPI file or schema, copy it into sections 6 and 7 unchanged. Do not redesign it. Report differences from the requirements as open items.
+4. Define the API contract before anything else: endpoints, request and response schemas, error codes, one error shape for every endpoint.
+5. Design the screens with loading, empty and error states.
+6. Security: authentication flow, roles table, input validation at the API boundary, secrets only from environment variables.
+7. State what fails first and how the app scales (stateless backend, connection pool size, pagination limits). Use numbers from the requirements, or `[to be provided]`.
+8. Section 12 (Traceability) lists every REQ and NFR ID from requirements.md with its design section. A requirement with no design section is a defect: fix it before finishing.
+9. Set `Status: Draft`. Record design decisions the requirements do not answer as `D-n` open items. Never decide them silently.
+10. Fill section 14 (scale-up and expert review): for each area, the simple MVP choice, what changes at scale, and which expert should review it. Keep the MVP choice simple. Do not build scale features now.
+11. Run `python scripts/check_traceability.py $ARGUMENTS` and fix what it reports for design.md.
+12. Explain the main decisions (stack, login, data model) in plain language in one short paragraph each, so a non-expert can judge them.
+13. Finish with: the open items and "Review the API, data model and screens, set Status to Approved, then run /spec-tasks $ARGUMENTS. Recommended: /spec-validate $ARGUMENTS design first".
+
+Do not write code in this step.
