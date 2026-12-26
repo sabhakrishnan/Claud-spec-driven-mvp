@@ -1,1 +1,134 @@
+# <Feature> - Design
 
+## Document Information
+| Item | Details |
+|-------|-------|
+| **Feature** | <name> |
+| **Requirements** | `requirements.md` v<x.y> |
+| **Design Version** | 1.0 |
+| **Last Updated** | <YYYY-MM-DD> |
+| **Status** | Draft |
+
+## 1. Overview
+### 1.1 Purpose
+One paragraph.
+### 1.2 Design Principles
+-
+### 1.3 Stack and Justification
+| Layer | Choice | Why | Alternative rejected |
+|-------|--------|-----|----------------------|
+| Backend | Python 3.12, FastAPI, Pydantic v2 | | |
+| ORM and migrations | SQLAlchemy 2, Alembic | | |
+| Database | PostgreSQL | | |
+| Frontend | Node.js 20, React, Vite, TypeScript | | |
+| Tests | pytest, Vitest | | |
+
+## 2. Architecture
+Mermaid diagram of browser, frontend, backend, database and external systems.
+
+### 2.1 Request Flow
+1.
+
+## 3. Components
+| Component | Responsibility | Location |
+|-----------|----------------|----------|
+| API routers | | `backend/app/api/` |
+| Services | | `backend/app/services/` |
+| Repositories | | `backend/app/repositories/` |
+| Models and schemas | | `backend/app/models/`, `backend/app/schemas/` |
+| Frontend pages | | `frontend/src/pages/` |
+| Frontend components | | `frontend/src/components/` |
+| API client | | `frontend/src/api/` |
+
+### 3.1 Project Structure
+backend/
+app/ (api, services, repositories, models, schemas, core)
+alembic/
+tests/
+frontend/
+src/ (pages, components, api, hooks)
+tests/
+## 4. Component Interaction Matrix
+| Source | Target | Action | Auth | Data |
+|--------|--------|--------|------|------|
+| | | | | |
+
+## 5. Frontend Design
+| Screen / route | Purpose | Components | States (loading, empty, error) | Requirements |
+|----------------|---------|------------|--------------------------------|--------------|
+| | | | | |
+
+State management, routing and form validation approach.
+
+## 6. API Design
+Base path `/api/v1`. Errors use one shape: `{ "error": { "code", "message", "request_id" } }`.
+
+| Method | Path | Request | Response | Errors | Auth/role | Requirements |
+|--------|------|---------|----------|--------|-----------|--------------|
+| | | | | | | |
+
+## 7. Data Model
+| Entity | Field | Type | Constraints | Notes |
+|--------|-------|------|-------------|-------|
+| | | | | |
+
+Indexes, migrations plan, and retention.
+
+## 8. Integrations
+| System | Purpose | Auth | Rate limits | Failure handling |
+|--------|---------|------|-------------|------------------|
+| | | | | |
+
+## 9. Security Design
+- Authentication flow
+- Roles and permissions table
+- Input validation and output encoding
+- Secrets: environment variables, never in code or the frontend
+- Dependency and container scanning
+
+## 10. Observability
+- Structured logs with request ID
+- Metrics and a health endpoint
+- Alerts on error rate and latency (targets from NFRs)
+
+## 11. Build, Test and Deploy
+| Item | Decision |
+|------|----------|
+| Local run | |
+| Unit and API tests | pytest, Vitest |
+| Lint and types | ruff, mypy, eslint, tsc |
+| CI steps | |
+| Container images | |
+| Configuration | environment variables |
+
+### Scalability and Failure
+What fails first, and the numbers behind the answer (stateless backend, connection pool size, pagination limits).
+
+## 12. Requirements Traceability
+| Requirement | Design section |
+|-------------|----------------|
+| <FEATURE>-REQ-1 | |
+| <FEATURE>-NFR-1 | |
+
+## 13. Open Items
+| ID | Item | Maps to requirement |
+|----|------|--------------------|
+| D-1 | | |
+
+## 14. Scale-up and Expert Review
+The MVP uses the simplest choice. This table says what changes when the app grows and who must review it. Do not build the scale column now.
+
+| Area | MVP choice | What changes at scale | Expert needed |
+|------|------------|-----------------------|---------------|
+| Authentication | | | Security engineer |
+| Authorization and data access | | | Security engineer |
+| Database and data model | | | Database / backend engineer |
+| Performance and load | | | Performance / backend engineer |
+| Hosting and deployment | | | Cloud engineer |
+| Monitoring and alerts | | | Cloud / operations engineer |
+| Backup and recovery | | | Cloud engineer |
+| Privacy and compliance | | | Compliance / data owner |
+| Cost | | | Cloud engineer |
+
+## Approval
+- [ ] Technical Lead: [Name] - Date:
