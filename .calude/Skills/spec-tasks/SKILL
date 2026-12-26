@@ -1,1 +1,21 @@
+---
+description: Step 3. Write tasks.md for a feature from the approved design.
+argument-hint: [feature-name]
+disable-model-invocation: true
+---
+
+Run Step 3 (tasks) for feature `$ARGUMENTS`.
+
+Gate: open `specs/$ARGUMENTS/design.md`. If it is missing or its `Status` is not `Approved`, stop and tell the developer to finish Step 2.
+
+1. Copy `templates/tasks.md` to `specs/$ARGUMENTS/tasks.md` and fill it.
+2. Each task is one reviewable change. Columns: number, task, requirement IDs, design sections, done-check. The done-check is a command that can be run (for example `pytest backend/tests/test_x.py`) or one precise manual check.
+3. Order: scaffolding and tooling, data model and migrations, backend by endpoint, frontend by screen, integration or end-to-end test, README.
+4. Every REQ and NFR ID appears in at least one task. Every design section from 2 to 11 appears in at least one task.
+5. Tests are part of the task that creates the behavior, not a separate task at the end (except the end-to-end test).
+6. Set `Status: Draft`.
+7. Run `python scripts/check_traceability.py $ARGUMENTS` and fix what it reports for tasks.md.
+8. Finish with: the number of tasks and "Read the list, set Status to Approved, then run /spec-implement $ARGUMENTS 1".
+
+Do not write code in this step.
 
