@@ -1,1 +1,22 @@
+---
+description: Step 4. Implement exactly one task from tasks.md, test it, run its done-check, and tick it.
+argument-hint: [feature-name] [task-number]
+disable-model-invocation: true
+---
+
+Run Step 4 (code) for the arguments `$ARGUMENTS`. The first word is the feature, the second is the task number. If the task number is missing, pick the first unticked task and say which one.
+
+Gate: open `specs/<feature>/tasks.md`. If it is missing or its `Status` is not `Approved`, stop and tell the developer to finish Step 3. If an earlier task this one depends on is not ticked, say so and stop.
+
+1. Read the task row, then read only the requirements and design sections it names.
+2. Implement only this task. Do not touch files outside it and do not refactor other code.
+3. Write tests from the acceptance criteria of the requirements the task covers.
+4. Code rules: configuration from environment variables, no secrets in code, logs or the frontend, validate all input at the API boundary, one error shape for every endpoint, type hints in Python, TypeScript strict in the frontend.
+5. If the code needs a decision the spec does not answer, stop. Add it to Open Items in the design and ask the developer. Do not decide silently.
+6. Run the task's done-check and the existing tests. Show the result.
+7. If the done-check passes, tick the task in `tasks.md`. If it fails, fix it, and after three failed attempts stop and explain what is blocking.
+8. Finish with: files changed, test result, and "Review the change and commit it. Next: /spec-implement <feature> <next number>".
+9. If this was the last task, finish with: "All tasks are done. Run /spec-validate <feature> code before you call the MVP ready, and hand validation.md to your expert reviewer before scaling".
+
+One task per run. Never start the next task without the developer asking.
 
