@@ -1,1 +1,34 @@
+# Inputs
 
+Put files that describe the app here, one subfolder per feature: `inputs/<feature>/`.
+
+## Accepted inputs
+
+| Input | Typical file | Optional? |
+|---|---|---|
+| Prompt describing the app | Chat message or `prompt.md` | No |
+| API contract | `openapi.yaml`, `openapi.json` | Yes |
+| Database schema | `schema.sql`, `erd.png`, `models.py` | Yes |
+| Sample data | `*.csv`, `*.json` | Yes |
+| UI mockups | `*.png`, `*.pdf`, Figma export | Yes |
+| Existing code | Path to a repo or folder | Yes |
+| Standards and policies | `*.md`, `*.pdf` | Yes |
+| Third-party API docs | `*.md`, `*.pdf`, link list | Yes |
+
+## Rules
+
+- Do not put secrets, credentials or real customer data in this folder. Use masked or synthetic samples.
+- A file here is treated as authoritative. If it conflicts with the prompt, the file wins and the conflict goes into Open Items.
+- Every file is listed in `specs/<feature>/intake.md` with how it was used.
+
+## Prompt starter
+
+Type this, then run `/spec-intake <feature>`:
+
+Feature: <name>
+Purpose: <one or two sentences>
+Users and roles: <who uses it>
+Main actions: <what they do>
+Data: <what is stored or shown>
+Inputs: <files in inputs/<feature>/ or "none">
+Constraints: <stack overrides, deadlines, standards>
